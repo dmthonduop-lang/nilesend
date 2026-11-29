@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NileSend: Send money home to South Sudan from Canada, the US and Australia</title>
+<meta name="description" content="NileSend lets South Sudanese abroad send CAD, USD or AUD home in minutes. Families receive SSP or USD by MTN MoMo, m-GURUSH, cash pickup or bank, on any phone. Launching in Canada first. Join the waitlist.">
+<meta name="theme-color" content="#0b5d50">
+<meta property="og:title" content="NileSend: Send money home to South Sudan">
+<meta property="og:description" content="Fast, fair transfers from Canada, the US and Australia to South Sudan. The rate is shown before you pay, and it works on any phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.micamarrow.com/">
+<link rel="canonical" href="https://www.micamarrow.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5d50'/%3E%3Cpath d='M14 40c8-14 16 6 24-8s10-6 12-8' stroke='%23f2b134' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+ --ink:#14201d;--mute:#56625e;--line:#e3ddd1;--paper:#fbf8f2;--sand:#f3ecdf;--card:#fff;
+ --nile:#0b5d50;--nile-2:#0f7a69;--nile-soft:#e2f0ec;--sun:#f2b134;--sun-soft:#fdf1d6;--clay:#b5532b;
+ --r:18px;--shadow:0 1px 2px rgba(20,32,29,.06),0 8px 24px rgba(20,32,29,.07);
+ --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:var(--nile);text-underline-offset:3px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.015em;margin:0 0 .4em}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:700}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:auto;padding:0 22px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nile-2);margin-bottom:.8em}
+.lead{font-size:1.15rem;color:var(--mute);max-width:640px}
+section{padding:88px 0}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99;border-radius:8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.85em 1.3em;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--nile);color:#fff}
+.btn-primary:hover{background:var(--nile-2)}
+.btn-sun{background:var(--sun);color:var(--ink)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+
+/* notice bar */
+.notice{background:var(--ink);color:#f3ecdf;font-size:.9rem;text-align:center;padding:9px 16px}
+.notice a{color:var(--sun);font-weight:700}
+
+/* nav */
+header.site{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none}
+.logo svg{width:36px;height:36px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.97rem}
+.nav ul a:hover{color:var(--nile)}
+.menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+
+/* hero */
+.hero{padding:64px 0 80px;background:
+ radial-gradient(900px 420px at 85% 10%,var(--sun-soft),transparent 70%),
+ radial-gradient(700px 400px at 0% 100%,var(--nile-soft),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:.9rem;font-weight:600;margin-bottom:20px}
+.pill b{background:var(--sun);border-radius:999px;padding:2px 10px;font-size:.78rem}
+.hero h1 em{font-style:normal;color:var(--nile);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.22em;background:var(--sun);opacity:.55;z-index:-1;border-radius:4px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 22px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:0;color:var(--mute);font-size:.95rem}
+.ticks li::before{content:"✓";color:var(--nile);font-weight:800;margin-right:6px}
+
+/* calculator */
+.calc{background:var(--card);border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--line);padding:26px}
+.calc h2{font-size:1.15rem;margin-bottom:14px}
+.field{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;background:#fff}
+.field:focus-within{border-color:var(--nile)}
+.field label{display:block;font-size:.78rem;color:var(--mute);font-weight:600}
+.field input{border:0;font-family:inherit;font-weight:700;font-size:1.6rem;line-height:1.2;width:100%;outline:none;color:var(--ink);background:transparent;padding:0}
+.field select{border:0;background:var(--sand);border-radius:10px;font-family:inherit;font-weight:700;font-size:1rem;padding:8px 10px;cursor:pointer;color:var(--ink)}
+.field .out{font-weight:700;font-size:1.6rem;line-height:1.2;color:var(--nile)}
+.calc-mid{display:flex;flex-direction:column;gap:6px;margin:12px 4px;font-size:.92rem;color:var(--mute)}
+.calc-mid div{display:flex;justify-content:space-between}
+.calc-mid b{color:var(--ink)}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.methods button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 6px;font-family:inherit;font-weight:600;font-size:.85rem;color:var(--ink);cursor:pointer;line-height:1.25}
+.methods button[aria-pressed=true]{border-color:var(--nile);background:var(--nile-soft)}
+.calc .small{font-size:.8rem;color:var(--mute);margin:12px 0 0}
+.calc .err{color:var(--clay);font-size:.9rem;margin-top:8px;min-height:1.2em}
+
+/* strip */
+.strip{background:var(--nile);color:#e9f4f1;padding:30px 0}
+.strip ul{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;margin:0;padding:0}
+.strip li{display:flex;gap:12px;align-items:flex-start;font-size:.97rem}
+.strip li b{display:block;color:#fff}
+.strip svg{width:30px;height:30px;flex:none;color:var(--sun)}
+
+/* how */
+.how-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;margin-top:36px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 28px 66px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:14px;background:var(--sun-soft);color:var(--clay);font-weight:800;display:grid;place-items:center;font-size:1.15rem}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:50px;bottom:6px;width:2px;background:var(--line)}
+.steps p{color:var(--mute);margin:0}
+.fphone{background:#232826;border-radius:42px;padding:22px 18px 26px;max-width:290px;margin:auto;box-shadow:0 30px 60px rgba(20,32,29,.25)}
+.lcd{background:#cddcb9;border-radius:10px;padding:12px 14px;font:14px/1.45 "Courier New",monospace;color:#16230d;min-height:250px}
+.lcd .hdr{display:flex;justify-content:space-between;font-size:11px;border-bottom:1px solid #8ea377;padding-bottom:4px;margin-bottom:8px}
+.lcd p{margin:0 0 10px}
+.fkeys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.fkeys span{background:#3b423f;border-radius:10px;height:34px;display:grid;place-items:center;color:#d6dbd9;font:600 .95rem system-ui}
+.phone-cap{text-align:center;color:var(--mute);font-size:.88rem;margin-top:14px}
+
+/* receive cards */
+.alt{background:var(--sand)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:36px}
+.card{background:var(--card);border-radius:var(--r);padding:22px;border:1px solid var(--line)}
+.card .ic{width:46px;height:46px;border-radius:14px;background:var(--nile-soft);display:grid;place-items:center;margin-bottom:14px;color:var(--nile)}
+.card .ic svg{width:24px;height:24px}
+.card p{color:var(--mute);font-size:.95rem;margin:0 0 10px}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;background:var(--sun-soft);color:#7a4d00;border-radius:999px;padding:3px 10px}
+
+/* coverage */
+.cov{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.countries{list-style:none;margin:0;padding:0}
+.countries li{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}
+.countries li:last-child{border:0}
+.countries small{display:block;font-weight:400;color:var(--mute);font-size:.88rem}
+.status{font-size:.8rem;font-weight:700;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.s1{background:var(--nile);color:#fff}.s2{background:var(--sun-soft);color:#7a4d00}.s3{background:var(--sand);color:var(--mute)}
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.towns span{background:var(--nile-soft);color:var(--nile);border-radius:999px;padding:5px 12px;font-size:.9rem;font-weight:600}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;text-align:center}
+.price.mid{border:2px solid var(--nile);box-shadow:var(--shadow)}
+.price .amt{font-size:.95rem;color:var(--mute);font-weight:600}
+.price .fee{font-size:2.6rem;font-weight:800;margin:6px 0 2px}
+.price .fee small{font-size:1rem;color:var(--mute);font-weight:600}
+.price-note{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.price-note div{background:var(--sun-soft);border-radius:14px;padding:16px 18px;font-size:.95rem}
+.price-note b{display:block;margin-bottom:2px}
+
+/* safety */
+.safe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 34px;margin-top:36px}
+.safe-grid div{border-top:3px solid var(--nile);padding-top:16px}
+.safe-grid p{color:var(--mute);font-size:.97rem;margin:0}
+.warn{margin-top:36px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--clay);border-radius:12px;padding:18px 22px}
+.warn b{color:var(--clay)}
+
+/* agents */
+.agent{background:var(--ink);color:#e7ece9;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.agent h2{color:#fff}
+.agent .lead{color:#b9c4c0}
+.agent ul{margin:0;padding-left:1.1em}
+.agent li{margin-bottom:8px}
+.agent .box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:26px}
+.agent .box h3{color:var(--sun)}
+
+/* faq */
+.faq{max-width:840px;margin:36px auto 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 22px}
+summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--nile);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin:0 0 18px}
+
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.about-art{background:var(--nile);border-radius:28px;aspect-ratio:1/1;display:grid;place-items:center;padding:30px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.values div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.values p{margin:0;color:var(--mute);font-size:.94rem}
+
+/* waitlist */
+.join{background:linear-gradient(135deg,var(--nile),#0a4a40);color:#e9f4f1}
+.join-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.join h2{color:#fff}
+.join .lead{color:#bfd8d2}
+form.wl{background:#fff;color:var(--ink);border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.wl .full{grid-column:1/-1}
+form.wl label{font-size:.85rem;font-weight:700;display:block;margin-bottom:5px}
+form.wl input,form.wl select,form.wl textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+form.wl input:focus,form.wl select:focus,form.wl textarea:focus{border-color:var(--nile);outline:none}
+form.wl .check{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--mute);font-weight:400}
+form.wl .check input{width:auto;margin-top:4px}
+.form-msg{grid-column:1/-1;font-weight:600;min-height:1.4em}
+.form-msg.ok{color:var(--nile)}.form-msg.bad{color:var(--clay)}
+.contact-list{list-style:none;padding:0;margin:26px 0 0}
+.contact-list li{margin-bottom:10px}
+.contact-list a{color:var(--sun)}
+
+/* footer */
+footer{background:#0e1715;color:#a9b5b1;padding:56px 0 40px;font-size:.92rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;margin:0 0 12px;font-size:.95rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:8px}
+footer a{color:#cfd8d5;text-decoration:none}
+footer a:hover{color:var(--sun)}
+.legal{border-top:1px solid #23302c;margin-top:38px;padding-top:22px;font-size:.84rem;line-height:1.55}
+.legal p{margin:0 0 .7em}
+dialog{border:0;border-radius:20px;max-width:680px;width:92vw;padding:0;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(14,23,21,.6)}
+dialog .dl{padding:30px;max-height:80vh;overflow:auto;font-size:.97rem}
+dialog .dl h3{margin-top:1.2em}
+dialog .close{position:sticky;top:0;float:right;background:var(--sand);border:0;border-radius:999px;width:38px;height:38px;font-size:1.2rem;cursor:pointer}
+
+/* responsive */
+@media (max-width:960px){
+ .hero-grid,.how-grid,.cov,.about,.join-grid,.agent{grid-template-columns:1fr}
+ .strip ul{grid-template-columns:1fr 1fr}
+ .price-grid,.price-note,.safe-grid{grid-template-columns:1fr}
+ .foot{grid-template-columns:1fr 1fr}
+ .agent{padding:34px 24px}
+ .about-art{max-width:360px}
+ section{padding:64px 0}
+}
+@media (max-width:820px){
+ .nav ul{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:8px 22px 18px;border-bottom:1px solid var(--line)}
+ .nav ul.open{display:flex}
+ .nav ul a{display:block;padding:12px 0}
+ .menu-btn{display:block}
+ .nav .btn{display:none}
+}
+@media (max-width:560px){
+ body{font-size:16px}
+ .strip ul,.values,form.wl,.foot{grid-template-columns:1fr}
+ .methods{grid-template-columns:1fr 1fr}
+ .calc{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="notice">NileSend is launching in Canada first. We are not taking transfers yet. <a href="#join">Join the waitlist</a> and we'll tell you the day we open.</div>
+
+<header class="site">
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="NileSend home">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b5d50"/><path d="M13 41c8-15 17 6 25-8s11-7 13-9" stroke="#f2b134" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="51" cy="24" r="4" fill="#fff"/></svg>
+   NileSend
+  </a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+  <ul id="menu">
+   <li><a href="#how">How it works</a></li>
+   <li><a href="#receive">Ways to receive</a></li>
+   <li><a href="#pricing">Fees</a></li>
+   <li><a href="#safety">Safety</a></li>
+   <li><a href="#agents">Agents</a></li>
+   <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="btn btn-primary" href="#join">Join the waitlist</a>
+ </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+ <div class="wrap hero-grid">
+  <div>
+   <span class="pill"><b>Coming 2027</b> Canada → South Sudan first</span>
+   <h1>Send money home to South Sudan. <em>Fast, fair,</em> and on any phone.</h1>
+   <p class="lead">Send from Canada, the US or Australia in CAD, USD or AUD. Your family gets South Sudanese pounds or US dollars in their MTN MoMo or m-GURUSH wallet, as cash from a nearby agent, or straight to the bank.</p>
+   <div class="ctas">
+    <a class="btn btn-primary" href="#join">Join the waitlist →</a>
+    <a class="btn btn-line" href="#how">See how it works</a>
+   </div>
+   <ul class="ticks">
+    <li>Rate shown before you pay</li>
+    <li>Works on basic phones</li>
+    <li>Cash in SSP or USD</li>
+   </ul>
+  </div>
+
+  <div class="calc" aria-labelledby="calc-h">
+   <h2 id="calc-h">How much will they get?</h2>
+   <div class="field">
+    <div style="flex:1"><label for="amt">You send</label><input id="amt" inputmode="decimal" value="200" autocomplete="off"></div>
+    <select id="cur" aria-label="Currency you send"><option>CAD</option><option>USD</option><option>AUD</option></select>
+   </div>
+   <div class="calc-mid" aria-live="polite">
+    <div><span>Our fee</span><b id="fee">3.99 CAD</b></div>
+    <div><span>Exchange rate</span><b id="rate">–</b></div>
+    <div><span>You pay in total</span><b id="total">–</b></div>
+   </div>
+   <div class="methods" role="group" aria-label="How they receive">
+    <button type="button" data-m="ssp" aria-pressed="true">MoMo or m-GURUSH<br><small>SSP</small></button>
+    <button type="button" data-m="cashssp" aria-pressed="false">Cash pickup<br><small>SSP</small></button>
+    <button type="button" data-m="usd" aria-pressed="false">Cash or bank<br><small>USD</small></button>
+   </div>
+   <div class="field">
+    <div style="flex:1"><label>They receive</label><div class="out" id="out" aria-live="polite">–</div></div>
+   </div>
+   <div class="err" id="cerr" role="alert"></div>
+   <p class="small">Example only, based on sample rates. Real rates are set daily and always shown before you pay. Launch limit: 1,000 per transfer.</p>
+  </div>
+ </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+ <div class="wrap">
+  <ul>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Minutes, not days</b>Wallet payouts usually land in minutes.</span></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg><span><b>No hidden costs</b>One fee, one rate, both shown upfront.</span></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>Any phone works</b>SMS and USSD, with no data needed to receive.</span></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Built to be safe</b>ID checks, encryption and a tracking code on every transfer.</span></li>
+  </ul>
+ </div>
+</div>
+
+<!-- HOW -->
+<section id="how">
+ <div class="wrap">
+  <span class="eyebrow">How it works</span>
+  <h2>A few taps for you. Nothing to install for them.</h2>
+  <p class="lead">You use our light web app, which works on any phone or computer with no app store. Your family only needs a phone that can get an SMS.</p>
+  <div class="how-grid">
+   <ol class="steps">
+    <li><h3>Sign up and verify once</h3><p>Use your phone number, then take a photo of your ID and a quick selfie. The law requires this, and it protects you and your family.</p></li>
+    <li><h3>Pay the way you already do</h3><p>Interac e-Transfer in Canada, a bank transfer or debit card in the US, and PayID in Australia.</p></li>
+    <li><h3>Choose how they receive</h3><p>Pick a wallet, cash pickup or bank. You see the exact amount they'll get before you confirm.</p></li>
+    <li><h3>They get an SMS, and you can follow every step</h3><p>Your family gets a text with the amount and a pickup code. You watch it go from <i>Paid</i> to <i>Sent</i> to <i>Ready</i> to <i>Collected</i>.</p></li>
+   </ol>
+   <div>
+    <div class="fphone" aria-label="Example SMS on a basic phone" role="img">
+     <div class="lcd">
+      <div class="hdr"><span>MTN ▂▄▆</span><span>✉ 1</span><span>▮▮▯</span></div>
+      <p>NileSend: Nyandeng, you have 992,800 SSP from Deng in Calgary.</p>
+      <p>Code 381 958. Collect at any NileSend agent with ID, or dial the NileSend code to move it to your wallet.</p>
+     </div>
+     <div class="fkeys" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>*</span><span>0</span><span>#</span></div>
+    </div>
+    <p class="phone-cap">What your family sees: a plain text message. No smartphone or data needed.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- RECEIVE -->
+<section class="alt" id="receive">
+ <div class="wrap">
+  <span class="eyebrow">Ways to receive</span>
+  <h2>Your family picks what works for them.</h2>
+  <p class="lead">Some people want the money in a wallet so it's safe. Others need cash in hand today. We offer both.</p>
+  <div class="cards">
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></div><h3>MTN MoMo</h3><p>Straight into their MoMo wallet in South Sudanese pounds.</p><span class="tag">Minutes</span></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 7h6M9 11h6"/></svg></div><h3>m-GURUSH</h3><p>For families on Zain, paid to their m-GURUSH wallet.</p><span class="tag">Minutes</span></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Cash in SSP</h3><p>Collected from a NileSend agent with the SMS code and an ID.</p><span class="tag">Same day</span></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><h3>Cash in USD</h3><p>US dollars, no conversion at all, from selected agents.</p><span class="tag">Same day</span></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18"/></svg></div><h3>Bank deposit</h3><p>Good for school fees and bigger payments, into a partner bank account.</p><span class="tag">1–2 days</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- COVERAGE -->
+<section id="where">
+ <div class="wrap">
+  <span class="eyebrow">Where we work</span>
+  <h2>One country at a time, done properly.</h2>
+  <p class="lead">Money transfer is regulated in every country we work in. We open each country only once we are registered there.</p>
+  <div class="cov">
+   <div class="panel">
+    <h3>Sending from</h3>
+    <ul class="countries">
+     <li><span>🇨🇦 Canada<small>Pay by Interac e-Transfer · CAD</small></span><span class="status s1">Launching first</span></li>
+     <li><span>🇦🇺 Australia<small>Pay by PayID or bank transfer · AUD</small></span><span class="status s2">Next</span></li>
+     <li><span>🇺🇸 United States<small>Pay by bank or debit card · USD</small></span><span class="status s3">Later</span></li>
+    </ul>
+   </div>
+   <div class="panel">
+    <h3>Receiving in South Sudan</h3>
+    <p style="color:var(--mute)">Wallet payouts reach anyone with MTN MoMo or m-GURUSH across the country. Cash pickup starts in Juba and grows town by town.</p>
+    <div class="towns"><span>Juba</span><span>Bor</span><span>Wau</span><span>Malakal</span><span>Yei</span><span>Torit</span><span>Rumbek</span><span>Aweil</span><span>Bentiu</span><span>Kuajok</span></div>
+    <p style="color:var(--mute);font-size:.92rem;margin:0">Is your family's town not listed? <a href="#join">Tell us on the waitlist</a>. Where people ask is where we open next.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PRICING -->
+<section class="alt" id="pricing">
+ <div class="wrap">
+  <span class="eyebrow">Fees</span>
+  <h2>Simple fees you can check before you send.</h2>
+  <p class="lead">You pay one flat fee and a small margin on the exchange rate. That's all. Below is the pricing we plan to launch with.</p>
+  <div class="price-grid">
+   <div class="price"><div class="amt">Up to 100</div><div class="fee">2.99 <small>CAD/USD/AUD</small></div><p style="color:var(--mute);margin:0">Everyday support</p></div>
+   <div class="price mid"><div class="amt">100 – 500</div><div class="fee">3.99 <small>CAD/USD/AUD</small></div><p style="color:var(--mute);margin:0">Most common</p></div>
+   <div class="price"><div class="amt">Over 500</div><div class="fee">5.99 <small>CAD/USD/AUD</small></div><p style="color:var(--mute);margin:0">School fees, bigger needs</p></div>
+  </div>
+  <div class="price-note">
+   <div><b>First transfer free</b>No fee on your first send.</div>
+   <div><b>Honest exchange rate</b>Our margin is 1.5%, and the rate we use is always on screen.</div>
+   <div><b>Bring a friend</b>You both get 5 when they make their first transfer.</div>
+  </div>
+ </div>
+</section>
+
+<!-- SAFETY -->
+<section id="safety">
+ <div class="wrap">
+  <span class="eyebrow">Safety and the law</span>
+  <h2>Your money is protected at every step.</h2>
+  <p class="lead">We follow the anti-money-laundering rules in each country we work in. We keep your money separate from ours, and every transfer can be traced.</p>
+  <div class="safe-grid">
+   <div><h3>Registered before we open</h3><p>In Canada we register with FINTRAC as a money services business before taking a single transfer. Australia (AUSTRAC) and the US follow the same rule.</p></div>
+   <div><h3>Licensed partners in South Sudan</h3><p>Payouts go through licensed mobile money and banking partners that are supervised by the Bank of South Sudan.</p></div>
+   <div><h3>Your money kept separate</h3><p>Customer money sits in a separate account and is never used to run the business.</p></div>
+   <div><h3>ID checks for everyone</h3><p>Senders verify their ID once. Recipients collecting cash show ID and their SMS code.</p></div>
+   <div><h3>Encrypted and private</h3><p>Data is encrypted in transit and at rest. We never sell your information.</p></div>
+   <div><h3>Real people to help</h3><p>Support in English and Juba Arabic, from Calgary and Juba.</p></div>
+  </div>
+  <div class="warn"><b>Watch out for scams.</b> NileSend will never ask for your PIN, your password or your pickup code by phone, SMS or WhatsApp. Only share the pickup code with the agent who is paying you.</div>
+ </div>
+</section>
+
+<!-- AGENTS -->
+<section id="agents" style="padding-top:0">
+ <div class="wrap">
+  <div class="agent">
+   <div>
+    <span class="eyebrow" style="color:var(--sun)">For shops and agents in South Sudan</span>
+    <h2>Become a NileSend agent.</h2>
+    <p class="lead">Do you run a shop, pharmacy or mobile money stand? Earn a commission each time you pay out a NileSend transfer, and bring more customers through your door.</p>
+    <a class="btn btn-sun" href="#join" data-role="agent">Apply to be an agent →</a>
+   </div>
+   <div class="box">
+    <h3>What you need</h3>
+    <ul>
+     <li>A registered business or an existing mobile money agent line</li>
+     <li>A safe place to keep cash</li>
+     <li>A basic phone. Our agent menu works over USSD</li>
+     <li>Opening hours that suit your neighbourhood</li>
+    </ul>
+    <h3 style="margin-top:18px">What you get</h3>
+    <ul>
+     <li>A commission on every payout</li>
+     <li>Your float topped up when it runs low</li>
+     <li>Training, signage and a direct support line</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt" id="faq">
+ <div class="wrap">
+  <div style="text-align:center"><span class="eyebrow">Questions</span><h2>Things people ask us.</h2></div>
+  <div class="faq">
+   <details><summary>When can I start sending?</summary><p>We're opening in Canada first. Once we're registered with FINTRAC and our partners are ready, people on the waitlist get access first, in order of sign-up. Australia comes next, then the United States.</p></details>
+   <details><summary>Does my family need a smartphone or internet?</summary><p>No. They get a normal SMS with the amount and a code. To move money to a wallet or find an agent, they dial a short code. That works on any basic phone without data.</p></details>
+   <details><summary>Can they get US dollars instead of pounds?</summary><p>Yes. Choose cash in USD or a bank deposit in USD, and there's no conversion to SSP. Wallets pay in SSP.</p></details>
+   <details><summary>Which exchange rate do you use?</summary><p>We set our rate every morning from our payout partner's rate plus a 1.5% margin. It's shown on screen before you pay, together with the exact amount your family will receive, so you can compare it with anyone.</p></details>
+   <details><summary>How much can I send?</summary><p>At launch, up to 1,000 per transfer and 3,000 a month. Limits go up once you've used NileSend for a while. South Sudan's own mobile money rules cap wallets at about $2,000 a day, so larger amounts are better sent by bank deposit.</p></details>
+   <details><summary>What if the agent doesn't have enough cash?</summary><p>Your family can keep the money safely in the system, move it to their MoMo or m-GURUSH wallet, or go to another agent. The money stays yours until it's collected. If a transfer can't be paid out, we refund it.</p></details>
+   <details><summary>Why do you need my ID?</summary><p>Every licensed money transfer company has to verify its customers by law. It stops fraud and money laundering, and it means we can help you if something goes wrong.</p></details>
+   <details><summary>Can I cancel a transfer?</summary><p>Yes, as long as it hasn't been collected or paid into a wallet. Cancelled transfers are refunded to your original payment method.</p></details>
+   <details><summary>What languages do you support?</summary><p>English and Juba Arabic at launch, with Dinka, Nuer and Bari coming. Tell us on the waitlist which language you'd like next.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+ <div class="wrap about">
+  <div class="about-art" aria-hidden="true">
+   <svg viewBox="0 0 300 300" fill="none">
+    <path d="M30 230 C 90 150, 120 260, 170 170 S 250 90, 275 60" stroke="#f2b134" stroke-width="14" stroke-linecap="round"/>
+    <path d="M30 230 C 90 150, 120 260, 170 170 S 250 90, 275 60" stroke="#0b5d50" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14"/>
+    <circle cx="30" cy="230" r="16" fill="#fff"/><circle cx="275" cy="60" r="16" fill="#fff"/>
+    <text x="30" y="270" text-anchor="middle" fill="#e2f0ec" font-size="16" font-weight="700" font-family="system-ui">Calgary</text>
+    <text x="268" y="34" text-anchor="middle" fill="#e2f0ec" font-size="16" font-weight="700" font-family="system-ui">Juba</text>
+   </svg>
+  </div>
+  <div>
+   <span class="eyebrow">About us</span>
+   <h2>Built by our community, for our community.</h2>
+   <p class="lead">NileSend started in Calgary, among South Sudanese families who send money home every month. We know how it feels to wait, to pay too much, and to wonder whether the money got there.</p>
+   <p>We're building the service we wanted for ourselves: fair, fast and easy for a grandmother in Bor with a basic phone. NileSend is a venture of MicaMarrow, based in Calgary, Alberta.</p>
+   <div class="values">
+    <div><h3>Trust</h3><p>Clear prices, real receipts, and people you can reach.</p></div>
+    <div><h3>Fairness</h3><p>Small fees, and a margin we show you rather than hide.</p></div>
+    <div><h3>Simplicity</h3><p>Every step works on the simplest phone.</p></div>
+    <div><h3>Doing it right</h3><p>Registered and compliant before we touch a dollar.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+ <div class="wrap join-grid">
+  <div>
+   <span class="eyebrow" style="color:var(--sun)">Waitlist</span>
+   <h2>Be first when we open.</h2>
+   <p class="lead">Join the waitlist and we'll send you one message on launch day, plus a free first transfer. Agents and partners can use this form too.</p>
+   <ul class="contact-list">
+    <li>Email: <a href="#" class="js-email">hello@micamarrow.com</a></li>
+    <li>Based in Calgary, Alberta, Canada</li>
+   </ul>
+  </div>
+  <form class="wl" id="wl" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+   <input type="hidden" name="form-name" value="waitlist">
+   <input type="hidden" name="subject" value="New NileSend waitlist sign-up">
+   <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+   <div><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
+   <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+   <div><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+   <div><label for="f-role">I am</label>
+    <select id="f-role" name="role">
+     <option value="sender">Someone who sends money home</option>
+     <option value="recipient">Someone who receives money</option>
+     <option value="agent">A shop or agent in South Sudan</option>
+     <option value="partner">A partner, investor or press</option>
+    </select></div>
+   <div><label for="f-country">Country I live in</label>
+    <select id="f-country" name="country"><option>Canada</option><option>United States</option><option>Australia</option><option>South Sudan</option><option>Other</option></select></div>
+   <div><label for="f-town">Family's town in South Sudan</label><input id="f-town" name="town" placeholder="e.g. Bor"></div>
+   <div class="full"><label for="f-msg">Anything you'd like us to know? (optional)</label><textarea id="f-msg" name="message" rows="3" placeholder="How often you send, what you pay now, what bothers you…"></textarea></div>
+   <label class="check full"><input type="checkbox" id="f-ok" name="consent" required><span>I agree that NileSend can contact me about the launch. I can unsubscribe any time. See the <a href="#" data-open="privacy">privacy notice</a>.</span></label>
+   <div class="full"><button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Join the waitlist</button></div>
+   <div class="form-msg" id="form-msg" role="status"></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <div>
+    <a class="logo" href="#top" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true" style="width:32px;height:32px"><rect width="64" height="64" rx="16" fill="#0f7a69"/><path d="M13 41c8-15 17 6 25-8s11-7 13-9" stroke="#f2b134" stroke-width="6" fill="none" stroke-linecap="round"/></svg>NileSend</a>
+    <p style="margin-top:12px">Sending money home to South Sudan, fast and fair, on any phone. A MicaMarrow venture, Calgary, Alberta.</p>
+   </div>
+   <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#receive">Ways to receive</a></li><li><a href="#pricing">Fees</a></li><li><a href="#where">Where we work</a></li></ul></div>
+   <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#agents">Become an agent</a></li><li><a href="#safety">Safety</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+   <div><h4>Legal</h4><ul><li><a href="#" data-open="privacy">Privacy notice</a></li><li><a href="#" data-open="terms">Terms of use</a></li><li><a href="#" data-open="complaints">Complaints</a></li></ul></div>
+  </div>
+  <div class="legal">
+   <p><b>Important:</b> NileSend is a working name for a money transfer service being prepared by MicaMarrow in Calgary, Alberta. We are not accepting or sending money yet. We will offer transfers only after we are registered with FINTRAC as a money services business, and with the relevant regulators in each other country before serving customers there. MTN MoMo and m-GURUSH are trademarks of their owners and are named here as planned payout channels. Fees, limits and rates on this site are examples and may change before launch.</p>
+   <p>© <span id="yr">2026</span> MicaMarrow. All rights reserved.</p>
+  </div>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title"><div class="dl"><button class="close" aria-label="Close">✕</button><div id="dlg-body"></div></div></dialog>
+
+<script>
+/* ===== Settings: change these before going live ===== */
+const CONFIG = {
+  // Hosted on GitHub Pages: sign-ups open an email to CONTACT_EMAIL.
+  // If the site moves to Netlify, set this to true to save sign-ups there instead.
+  USE_NETLIFY_FORMS: false,
+  CONTACT_EMAIL: "hello@micamarrow.com",
+  // Sample rates for the calculator only (not live).
+  RATE_TO_USD: { CAD: 0.72, USD: 1, AUD: 0.66 },
+  SSP_PER_USD: 7000,
+  FX_MARGIN: 0.015,
+  LIMIT: 1000
+};
+
+/* menu */
+const mb=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+mb.addEventListener('click',()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+
+/* calculator */
+const $=id=>document.getElementById(id);
+let method='ssp';
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+function feeFor(a){return a<=100?2.99:a<=500?3.99:5.99}
+function calc(){
+  const cur=$('cur').value,a=parseFloat(String($('amt').value).replace(/,/g,''));
+  const err=$('cerr');err.textContent='';
+  if(!(a>0)){['rate','total','out'].forEach(i=>$(i).textContent='–');$('fee').textContent='–';return}
+  if(a>CONFIG.LIMIT){err.textContent=`At launch you can send up to ${fmt(CONFIG.LIMIT)} ${cur} per transfer.`}
+  const fee=feeFor(a),usd=a*CONFIG.RATE_TO_USD[cur]*(1-CONFIG.FX_MARGIN);
+  $('fee').textContent=`${fee.toFixed(2)} ${cur}`;
+  $('total').textContent=`${fmt(a+fee,2)} ${cur}`;
+  if(method==='usd'){
+    $('rate').textContent=`1 ${cur} = ${(CONFIG.RATE_TO_USD[cur]*(1-CONFIG.FX_MARGIN)).toFixed(4)} USD`;
+    $('out').textContent=`$${fmt(Math.floor(usd*100)/100,2)} USD`;
+  }else{
+    const r=CONFIG.RATE_TO_USD[cur]*(1-CONFIG.FX_MARGIN)*CONFIG.SSP_PER_USD;
+    $('rate').textContent=`1 ${cur} = ${fmt(r)} SSP`;
+    $('out').textContent=`${fmt(Math.floor(usd*CONFIG.SSP_PER_USD/100)*100)} SSP`;
+  }
+}
+$('amt').addEventListener('input',calc);$('cur').addEventListener('change',calc);
+document.querySelectorAll('.methods button').forEach(b=>b.addEventListener('click',()=>{
+  method=b.dataset.m;document.querySelectorAll('.methods button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc();
+}));
+calc();
+
+/* agent button preselects role */
+document.querySelectorAll('[data-role]').forEach(a=>a.addEventListener('click',()=>{$('f-role').value=a.dataset.role}));
+
+/* email links */
+document.querySelectorAll('.js-email').forEach(a=>{a.href='mailto:'+CONFIG.CONTACT_EMAIL;a.textContent=CONFIG.CONTACT_EMAIL});
+
+/* waitlist form */
+$('wl').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=$('form-msg');msg.className='form-msg';
+  const name=$('f-name').value.trim(),email=$('f-email').value.trim();
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='Please add your name and a valid email.';msg.classList.add('bad');return}
+  if(!$('f-ok').checked){msg.textContent='Please tick the box so we can contact you.';msg.classList.add('bad');return}
+  const fd=new FormData(e.target);
+  const data=Object.fromEntries([...fd.entries()].filter(([k])=>!['form-name','subject','bot-field'].includes(k)));
+  if(CONFIG.USE_NETLIFY_FORMS){
+    try{
+      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()});
+      if(!r.ok)throw 0;
+      e.target.reset();msg.textContent=`Thank you, ${name.split(' ')[0]}! You're on the list.`;msg.classList.add('ok');
+    }catch(_){msg.textContent='Something went wrong. Please email us instead.';msg.classList.add('bad')}
+  }else{
+    const body=Object.entries(data).map(([k,v])=>`${k}: ${v}`).join('\n');
+    location.href=`mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent('NileSend waitlist: '+name)}&body=${encodeURIComponent(body)}`;
+    msg.textContent='Your email app should open with your details filled in. Just press send.';msg.classList.add('ok');
+  }
+});
+
+/* legal dialogs */
+const LEGAL={
+ privacy:`<h2 id="dlg-title">Privacy notice (waitlist)</h2>
+  <p>This notice covers the NileSend waitlist on this website. A full privacy policy will be published before we accept transfers.</p>
+  <h3>What we collect</h3><p>Your name, email, phone (if you give it), the country you live in, your family's town, your role and any message you write.</p>
+  <h3>Why</h3><p>To tell you when NileSend launches, to understand where to open cash pickup first, and to contact agents and partners who apply.</p>
+  <h3>Who sees it</h3><p>Only the NileSend team at MicaMarrow and the service we use to store form entries. We don't sell or rent your data.</p>
+  <h3>How long</h3><p>Until launch plus 12 months, or until you ask us to delete it.</p>
+  <h3>Your rights</h3><p>You can ask to see, correct or delete your information at any time by emailing <a class="js-email2"></a>. In Canada, your information is handled in line with PIPEDA.</p>`,
+ terms:`<h2 id="dlg-title">Terms of use</h2>
+  <p>This website gives general information about a money transfer service that is in preparation. It is not an offer to send money, and no transfers can be made through it.</p>
+  <p>Fees, rates, limits, payout options and locations shown are examples and may change before launch. The calculator uses sample rates for illustration only.</p>
+  <p>Full customer terms, including refunds, cancellations and complaint handling, will be published before we open.</p>
+  <p>MTN MoMo, m-GURUSH and other names belong to their owners. Naming them here does not mean they endorse NileSend.</p>`,
+ complaints:`<h2 id="dlg-title">Complaints and feedback</h2>
+  <p>Unhappy with something, or want to tell us what we should build? Email <a class="js-email2"></a> and we'll reply within 2 business days.</p>
+  <p>Once we're operating, our full complaints process, including how to escalate to an outside body, will be published here.</p>`
+};
+const dlg=$('dlg');
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open]');
+  if(t){e.preventDefault();$('dlg-body').innerHTML=LEGAL[t.dataset.open];
+    $('dlg-body').querySelectorAll('.js-email2').forEach(a=>{a.href='mailto:'+CONFIG.CONTACT_EMAIL;a.textContent=CONFIG.CONTACT_EMAIL});
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+});
+dlg.querySelector('.close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
